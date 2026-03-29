@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - FitPro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p class="text-muted">Loading FitPro...</p>
+    </div>
+
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/>
+                    </svg>
+                    <span>FitPro</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="sidebar-link active" data-page="dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="sidebar-link" data-page="workouts">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"></path>
+                    </svg>
+                    <span>Workouts</span>
+                </a>
+                <a href="#" class="sidebar-link" data-page="nutrition">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                        <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                        <line x1="6" y1="1" x2="6" y2="4"></line>
+                        <line x1="10" y1="1" x2="10" y2="4"></line>
+                        <line x1="14" y1="1" x2="14" y2="4"></line>
+                    </svg>
+                    <span>Nutrition</span>
+                </a>
+                <a href="#" class="sidebar-link" data-page="progress">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                    <span>Progress</span>
+                </a>
+                <a href="#" class="sidebar-link" data-page="settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                <button class="sidebar-logout" id="logoutBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Mobile Header -->
+        <header class="mobile-header">
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <div class="mobile-logo">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/>
+                </svg>
+                <span>FitPro</span>
+            </div>
+            <div class="mobile-user" id="mobileUserName"></div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <section class="page active" id="page-dashboard">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Good <span id="greeting">Morning</span>, <span id="userName">User</span></h1>
+                        <p class="page-subtitle" id="dateDisplay"></p>
+                    </div>
+                    <button class="btn btn-primary" id="exportDataBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Export Data
+                    </button>
+                </div>
+
+                <div id="alertContainer"></div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="totalWorkouts">0</span>
+                            <span class="stat-label">Workouts This Week</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value"><span id="currentWeight">--</span> kg</span>
+                            <span class="stat-label">Current Weight</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 20V10"></path>
+                                <path d="M18 20V4"></path>
+                                <path d="M6 20v-4"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="caloriesBurned">0</span>
+                            <span class="stat-label">Calories Burned</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="totalMinutes">0</span>
+                            <span class="stat-label">Minutes Active</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="charts-grid">
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Weight Progress</h3>
+                            <button class="btn btn-sm btn-outline" id="logWeightBtn">+ Log Weight</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="weightChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Weekly Activity</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="activityChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions & Calorie Tracker -->
+                <div class="bottom-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Today's Nutrition</h3>
+                            <button class="btn btn-sm btn-outline" id="addCaloriesBtn">+ Add Meal</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="calorie-ring-container">
+                                <div class="calorie-ring">
+                                    <canvas id="calorieChart" width="160" height="160"></canvas>
+                                    <div class="calorie-ring-text">
+                                        <span class="calorie-consumed" id="caloriesConsumed">0</span>
+                                        <span class="calorie-target">/ <span id="calorieTarget">2000</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="macro-stats">
+                                <div class="macro-stat">
+                                    <span class="macro-value protein" id="proteinValue">0g</span>
+                                    <span class="macro-label">Protein</span>
+                                </div>
+                                <div class="macro-stat">
+                                    <span class="macro-value carbs" id="carbsValue">0g</span>
+                                    <span class="macro-label">Carbs</span>
+                                </div>
+                                <div class="macro-stat">
+                                    <span class="macro-value fat" id="fatValue">0g</span>
+                                    <span class="macro-label">Fat</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Water Intake</h3>
+                        </div>
+                        <div class="card-body water-card-body">
+                            <div class="water-visual">
+                                <div class="water-glass">
+                                    <div class="water-fill" id="waterFill"></div>
+                                </div>
+                                <div class="water-info">
+                                    <span class="water-value" id="waterValue">0</span>
+                                    <span class="water-unit">ml / 2500ml</span>
+                                </div>
+                            </div>
+                            <div class="water-controls">
+                                <button class="water-btn minus" id="waterMinus">-250ml</button>
+                                <button class="water-btn plus" id="waterPlus">+250ml</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Recent Activity</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="activity-list" id="recentActivity">
+                                <p class="text-muted">No recent activity</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Workouts Page -->
+            <section class="page" id="page-workouts">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Workouts</h1>
+                        <p class="page-subtitle">Browse workout plans and log your sessions</p>
+                    </div>
+                    <button class="btn btn-primary" id="logWorkoutBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        Log Workout
+                    </button>
+                </div>
+
+                <div class="workout-tabs">
+                    <button class="workout-tab active" data-tab="plans">Workout Plans</button>
+                    <button class="workout-tab" data-tab="history">Workout History</button>
+                </div>
+
+                <!-- Workout Plans -->
+                <div class="workout-content active" id="workout-plans">
+                    <div class="workout-plans-grid" id="workoutPlansGrid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Workout History -->
+                <div class="workout-content" id="workout-history">
+                    <div class="workout-history-list" id="workoutHistoryList">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Nutrition Page -->
+            <section class="page" id="page-nutrition">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Nutrition</h1>
+                        <p class="page-subtitle">Track your daily food intake and macros</p>
+                    </div>
+                    <button class="btn btn-primary" id="addMealBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        Add Meal
+                    </button>
+                </div>
+
+                <div class="nutrition-grid">
+                    <div class="card nutrition-summary">
+                        <div class="card-header">
+                            <h3 class="card-title">Daily Summary</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="nutrition-chart-container">
+                                <canvas id="nutritionChart"></canvas>
+                            </div>
+                            <div class="nutrition-stats">
+                                <div class="nutrition-stat">
+                                    <div class="nutrition-stat-bar">
+                                        <div class="nutrition-stat-fill protein" id="proteinBar" style="width: 0%"></div>
+                                    </div>
+                                    <div class="nutrition-stat-info">
+                                        <span class="nutrition-stat-label">Protein</span>
+                                        <span class="nutrition-stat-value" id="proteinTotal">0 / 150g</span>
+                                    </div>
+                                </div>
+                                <div class="nutrition-stat">
+                                    <div class="nutrition-stat-bar">
+                                        <div class="nutrition-stat-fill carbs" id="carbsBar" style="width: 0%"></div>
+                                    </div>
+                                    <div class="nutrition-stat-info">
+                                        <span class="nutrition-stat-label">Carbs</span>
+                                        <span class="nutrition-stat-value" id="carbsTotal">0 / 250g</span>
+                                    </div>
+                                </div>
+                                <div class="nutrition-stat">
+                                    <div class="nutrition-stat-bar">
+                                        <div class="nutrition-stat-fill fat" id="fatBar" style="width: 0%"></div>
+                                    </div>
+                                    <div class="nutrition-stat-info">
+                                        <span class="nutrition-stat-label">Fat</span>
+                                        <span class="nutrition-stat-value" id="fatTotal">0 / 65g</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Today's Meals</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="meals-list" id="mealsList">
+                                <p class="text-muted">No meals logged today</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress Page -->
+            <section class="page" id="page-progress">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Progress</h1>
+                        <p class="page-subtitle">Track your fitness journey over time</p>
+                    </div>
+                </div>
+
+                <div class="progress-grid">
+                    <div class="card progress-chart-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Weight History</h3>
+                            <select class="form-select-sm" id="weightTimeRange">
+                                <option value="7">Last 7 days</option>
+                                <option value="30" selected>Last 30 days</option>
+                                <option value="90">Last 3 months</option>
+                            </select>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container-lg">
+                                <canvas id="weightProgressChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Goal Progress</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="goal-progress">
+                                <div class="goal-info">
+                                    <span class="goal-label">Starting Weight</span>
+                                    <span class="goal-value" id="startWeight">--</span>
+                                </div>
+                                <div class="goal-progress-bar">
+                                    <div class="goal-progress-fill" id="goalProgressFill" style="width: 0%"></div>
+                                    <div class="goal-marker" id="goalMarker"></div>
+                                </div>
+                                <div class="goal-info">
+                                    <span class="goal-label">Goal Weight</span>
+                                    <span class="goal-value" id="goalWeight">--</span>
+                                </div>
+                            </div>
+                            <div class="goal-stats">
+                                <div class="goal-stat">
+                                    <span class="goal-stat-value" id="weightLost">0 kg</span>
+                                    <span class="goal-stat-label">Progress</span>
+                                </div>
+                                <div class="goal-stat">
+                                    <span class="goal-stat-value" id="weightRemaining">-- kg</span>
+                                    <span class="goal-stat-label">Remaining</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card progress-chart-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Calories Over Time</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container-lg">
+                                <canvas id="caloriesProgressChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Page -->
+            <section class="page" id="page-settings">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Settings</h1>
+                        <p class="page-subtitle">Manage your profile and preferences</p>
+                    </div>
+                </div>
+
+                <div id="settingsAlertContainer"></div>
+
+                <div class="settings-grid">
+                    <!-- Profile Settings -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px; margin-right: 8px; color: var(--accent-blue);">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                                Profile Information
+                            </h3>
+                        </div>
+                        <form id="profileForm">
+                            <div class="card-body">
+                                <div class="settings-section">
+                                    <h4 class="settings-section-title">Personal Details</h4>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label" for="profileAge">Age</label>
+                                            <input type="number" class="form-input" id="profileAge" placeholder="25" min="13" max="120">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="profileGender">Gender</label>
+                                            <select class="form-input form-select" id="profileGender">
+                                                <option value="">Select...</option>
+                                                <option value="male">Male</option>
+                                                <option value="female">Female</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label" for="profileHeight">Height (cm)</label>
+                                            <input type="number" class="form-input" id="profileHeight" placeholder="175" min="50" max="300" step="0.1">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="profileWeight">Current Weight (kg)</label>
+                                            <input type="number" class="form-input" id="profileWeight" placeholder="70" min="20" max="500" step="0.1">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="settings-section">
+                                    <h4 class="settings-section-title">Fitness Goals</h4>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label" for="profileActivity">Activity Level</label>
+                                            <select class="form-input form-select" id="profileActivity">
+                                                <option value="">Select...</option>
+                                                <option value="1.2">Sedentary (office job)</option>
+                                                <option value="1.375">Light (1-3 days/week)</option>
+                                                <option value="1.55">Moderate (3-5 days/week)</option>
+                                                <option value="1.725">Active (6-7 days/week)</option>
+                                                <option value="1.9">Very Active (physical job)</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="profileGoal">Goal</label>
+                                            <select class="form-input form-select" id="profileGoal">
+                                                <option value="">Select...</option>
+                                                <option value="cut">Cut (Lose Weight) -500 kcal</option>
+                                                <option value="maintain">Maintain Weight</option>
+                                                <option value="bulk">Bulk (Gain Weight) +300 kcal</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Calculated Values Preview -->
+                                <div class="settings-section">
+                                    <h4 class="settings-section-title">Calculated Values</h4>
+                                    <div class="profile-stats-grid">
+                                        <div class="profile-stat-box">
+                                            <span class="profile-stat-value" id="previewBMR">--</span>
+                                            <span class="profile-stat-label">BMR</span>
+                                        </div>
+                                        <div class="profile-stat-box">
+                                            <span class="profile-stat-value" id="previewTDEE">--</span>
+                                            <span class="profile-stat-label">TDEE</span>
+                                        </div>
+                                        <div class="profile-stat-box">
+                                            <span class="profile-stat-value" id="previewTarget">--</span>
+                                            <span class="profile-stat-label">Target Calories</span>
+                                        </div>
+                                        <div class="profile-stat-box">
+                                            <span class="profile-stat-value" id="previewBMI">--</span>
+                                            <span class="profile-stat-label">BMI</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <button type="submit" class="btn btn-primary" id="saveProfileBtn">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                        <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                        <polyline points="7 3 7 8 15 8"></polyline>
+                                    </svg>
+                                    Save Profile
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Password Settings -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px; margin-right: 8px; color: var(--accent-orange);">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                                Change Password
+                            </h3>
+                        </div>
+                        <form id="passwordForm">
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label class="form-label" for="currentPassword">Current Password</label>
+                                    <input type="password" class="form-input" id="currentPassword" placeholder="Enter current password" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label" for="newPassword">New Password</label>
+                                        <input type="password" class="form-input" id="newPassword" placeholder="Minimum 6 characters" minlength="6" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="confirmNewPassword">Confirm New Password</label>
+                                        <input type="password" class="form-input" id="confirmNewPassword" placeholder="Confirm new password" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <button type="submit" class="btn btn-outline" id="updatePasswordBtn">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                    </svg>
+                                    Update Password
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Log Weight Modal -->
+    <div class="modal-overlay" id="weightModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Log Weight</h3>
+                <button class="modal-close" data-close-modal>&times;</button>
+            </div>
+            <form id="weightForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label">Weight (kg)</label>
+                        <input type="number" class="form-input form-input-lg" id="inputWeight" step="0.1" min="20" max="500" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Date</label>
+                        <input type="date" class="form-input" id="weightDate">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Calories Modal -->
+    <div class="modal-overlay" id="calorieModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Log Meal</h3>
+                <button class="modal-close" data-close-modal>&times;</button>
+            </div>
+            <form id="calorieForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label">Meal Name</label>
+                        <input type="text" class="form-input" id="mealName" placeholder="e.g., Chicken Salad">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Calories</label>
+                        <input type="number" class="form-input" id="inputCalories" min="0" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Protein (g)</label>
+                            <input type="number" class="form-input" id="inputProtein" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Carbs (g)</label>
+                            <input type="number" class="form-input" id="inputCarbs" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Fat (g)</label>
+                            <input type="number" class="form-input" id="inputFat" min="0">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Meal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Log Workout Modal -->
+    <div class="modal-overlay" id="workoutModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Log Workout</h3>
+                <button class="modal-close" data-close-modal>&times;</button>
+            </div>
+            <form id="workoutForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label">Workout Type</label>
+                        <select class="form-input form-select" id="workoutType" required>
+                            <option value="">Select type...</option>
+                            <option value="strength">Strength Training</option>
+                            <option value="cardio">Cardio</option>
+                            <option value="hiit">HIIT</option>
+                            <option value="yoga">Yoga</option>
+                            <option value="running">Running</option>
+                            <option value="cycling">Cycling</option>
+                            <option value="swimming">Swimming</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Duration (min)</label>
+                            <input type="number" class="form-input" id="workoutDuration" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Calories Burned</label>
+                            <input type="number" class="form-input" id="workoutCalories" min="0">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Notes</label>
+                        <textarea class="form-input" id="workoutNotes" rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+                    <button type="submit" class="btn btn-success">Log Workout</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Workout Plan Detail Modal -->
+    <div class="modal-overlay" id="planDetailModal">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h3 class="modal-title" id="planDetailTitle">Workout Plan</h3>
+                <button class="modal-close" data-close-modal>&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="planDetailContent"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-close-modal>Close</button>
+                <button type="button" class="btn btn-primary" id="startWorkoutBtn">Start Workout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
